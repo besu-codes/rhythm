@@ -65,6 +65,33 @@ h1{font:600 24px/1.15 var(--serif);color:var(--ink);letter-spacing:-.01em;margin
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .picks3{display:flex;gap:8px}
 .picks3 input{flex:1;min-width:0;text-align:center;font:600 16px var(--serif)}
+/* intro */
+.intro{min-height:100vh;display:flex;flex-direction:column}
+.itop{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.ihero{display:flex;justify-content:flex-start;margin:auto 0 24px}
+.ibars{width:72px;height:72px;border-radius:17px;background:var(--acc);display:flex;align-items:flex-end;justify-content:center;gap:5px;padding-bottom:15px}
+.ibars i{width:7px;border-radius:4px;display:block;transform-origin:50% 100%;animation:barUp .9s cubic-bezier(.3,1.5,.5,1) both}
+.ibars i:nth-child(2){animation-delay:.08s}.ibars i:nth-child(3){animation-delay:.16s}.ibars i:nth-child(4){animation-delay:.24s}.ibars i:nth-child(5){animation-delay:.32s}
+@keyframes barUp{0%{transform:scaleY(.08);opacity:0}25%{opacity:1}60%{transform:scaleY(1.12)}80%{transform:scaleY(.96)}100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.ibars i{animation:none}}
+.ih{font:600 25px/1.2 var(--serif);margin:6px 0 14px;text-wrap:balance}
+.ih1{font-size:29px;line-height:1.15;margin:0 0 16px}.ih1 span{display:block}.ih1 .acc{color:var(--acc)}
+.ip{font:400 15.5px/1.55 var(--ui);color:var(--ink2);margin-bottom:12px;max-width:34em}
+.irow2{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}
+.irow2:last-child{border-bottom:none}
+.irow2 b{display:block;font:600 15.5px var(--serif);color:var(--ink);margin-bottom:3px}
+.irow2 div>span{display:block;font:400 14px/1.5 var(--ui);color:var(--ink2)}
+.inum{display:flex;flex:0 0 26px;height:26px;border-radius:50%;background:var(--acc-bg);color:var(--acc-d);font:600 13px var(--ui);display:flex;align-items:center;justify-content:center}
+.idots{display:flex;gap:5px;margin-top:9px}.idots i{width:18px;height:18px;border-radius:50%;display:block}
+.idl{display:flex;justify-content:space-between;width:110px;margin-top:4px}.idl em{font:500 11px var(--ui);font-style:normal;color:var(--faint)}
+.ichips{display:flex;flex-wrap:nowrap;gap:4px;margin-top:9px}
+.ichips em{font:500 10.5px var(--ui);font-style:normal;color:#fff;background:var(--acc);border-radius:999px;padding:4px 7px;white-space:nowrap}
+.ibox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:400 14px/1.5 var(--ui);color:var(--ink2);margin-top:8px}
+.ibox b{color:var(--ink);font-weight:600}
+.ipriv{font:600 12.5px var(--ui);color:var(--acc-d);margin-top:6px}
+.ifine{font:400 12px/1.45 var(--ui);color:var(--faint);margin-top:12px}
+.ifoot{margin-top:auto;padding-top:26px}
+.ipg{display:flex;justify-content:center;gap:6px;margin-bottom:14px}.ipg i{width:6px;height:6px;border-radius:50%;background:#d3d7ca;display:block}.ipg i.on{background:var(--acc);width:18px;border-radius:3px}
 /* log */
 .datenav{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}
 .datenav b{font:600 22px var(--serif);color:var(--ink)}
@@ -322,12 +349,13 @@ function setTabs(on){
 
 /* ================= onboarding ================= */
 function startOnboarding(fromCutover){
-  S.onb = {step:1, preset:null, customName:"", customLabels:["","","","",""], selected:[], extra:{}, fromCutover:!!fromCutover};
+  S.onb = {step:fromCutover?1:0, intro:0, preset:null, customName:"", customLabels:["","","","",""], selected:[], extra:{}, fromCutover:!!fromCutover};
   S.screen = "onb";
 }
 function onbInputDef(key){ const o=S.onb; return o.extra[key] || Object.assign({type:"yn"}, LIB[key]); }
 function renderOnb(){
   const o=S.onb;
+  if(o.step===0) return renderIntro();
   if(o.step===1){
     const card=(k)=>'<button class="big '+(o.preset===k?"on":"")+'" data-act="onbPreset" data-a="'+k+'">'+PRESETS[k].name+'</button>';
     let h='<div class="wrap notabs">'+(o.fromCutover?'<div class="step">New season</div>':'<div class="brand" style="margin-bottom:12px">Rhythm</div><div class="step">Step 1 of 2</div>')+
@@ -364,6 +392,29 @@ function renderOnb(){
     '<div style="margin-top:26px"><div class="hint">Tap a selected one to remove it · '+PEN.replace('width="15" height="15"','width="11" height="11" style="vertical-align:-1px"')+' to change quick picks</div>'+
     '<button class="btn" data-act="onbStart" '+(o.selected.length?"":"disabled")+'>Start tracking</button></div></div>';
   return h;
+}
+function renderIntro(){
+  const i=S.onb.intro, dots=n=>'<div class="idots">'+[5,4,3,2,1].map(v=>'<i style="background:'+RAMP[v]+'"></i>').join("")+'</div><div class="idl"><em>Clear</em><em>Rough</em></div>';
+  const bars='<div class="ibars">'+[[27,"#fbfcf8"],[36,"#e6e7d4"],[21,"#c5c89f"],[40,"#a7ab79"],[31,"#8c9160"]].map(b=>'<i style="height:'+b[0]+'px;background:'+b[1]+'"></i>').join("")+'</div>';
+  const pages=[
+    '<div class="ihero">'+bars+'</div><h1 class="ih ih1"><span>Your memory keeps the highlights.</span><span class="acc">Rhythm keeps the rest.</span></h1>'+
+      '<p class="ip">Pick one thing you want to pay attention to, like your skin, your sleep or a new routine. Plus a few things from your day to line it up against, like coffee, a workout or a new product. Each night takes a few taps, and over time you\'ll have the whole picture.</p>'+
+      '<div class="ipriv">No account, no ads, and nothing leaves your phone.</div>',
+    '<div class="step">How it works</div><h1 class="ih">Here\'s what a night looks like.</h1>'+
+      '<div class="irow2"><span class="inum">1</span><div><b>The one thing you rate</b><span>Start with a preset like skin, sleep or running, or make your own. Each night you give it one tap. For skin, the five steps run from Clear to Rough.</span>'+dots()+'</div></div>'+
+      '<div class="irow2"><span class="inum">2</span><div><b>The four things you log</b><span>A few things from your day to line it up against. Did you have dairy? How many coffees? Did you try the new serum? Pick from our suggestions or add your own, as a yes or no or a number.</span>'+
+        '<div class="ichips"><em>Dairy</em><em>Coffee · 2</em><em>New product</em><em>Sleep · 7 hrs</em></div></div></div>'+
+      '<div class="irow2"><span class="inum">3</span><div><b>Your weeks, side by side</b><span>Over time, those nights add up to weeks you can actually see, each rating lined up with that day. What you make of it is yours to decide.</span></div></div>',
+    '<div class="step">Seasons</div><h1 class="ih">You pay attention one season at a time.</h1>'+
+      '<p class="ip">A season is simply however long you want to focus on one thing. It might be a few weeks before a trip, or a few months while you try a new routine. There\'s no streak to protect and no finish line.</p>'+
+      '<p class="ip">You can swap what you log whenever you like. When you\'re ready to turn your attention somewhere else, you start a new season, and the old one stays saved, notes and all.</p>'+
+      '<div class="ibox"><b>Yours, on this phone.</b> There\'s no account and no ads, and nothing gets sent to a cloud. Whenever you want a copy, you can back it up to your own files.</div>'+
+      '<div class="ifine">Rhythm is a personal log, not medical advice. For symptoms that are severe or don\'t go away, talk to a doctor.</div>'
+  ];
+  return '<div class="wrap notabs intro"><div class="itop"><span class="brand">Rhythm</span>'+(i<2?'<button class="link" data-act="introSkip">Skip</button>':'')+'</div>'+
+    pages[i]+'<div class="ifoot"><div class="ipg">'+[0,1,2].map(k=>'<i class="'+(k===i?"on":"")+'"></i>').join("")+'</div>'+
+    '<button class="btn" data-act="introNext">'+(i<2?"Next":"Get started")+'</button>'+
+    (i===0?'<div class="hint" style="margin-top:14px">Have a backup? <button class="link" data-act="restore">Restore it</button></div>':(i>0?'<button class="ghost mt" data-act="introBack">Back</button>':''))+'</div></div>';
 }
 function finishOnboarding(){
   const o=S.onb, p=PRESETS[o.preset], t=todayKey();
@@ -743,6 +794,9 @@ document.addEventListener("click", ev=>{
     case "go": S.page=0; if(a==="cutover") S.from=S.screen; go(a); return;
     case "back": go(S.from==="season"?"season":"weeks"); return;
     // onboarding
+    case "introNext": if(S.onb.intro<2) S.onb.intro++; else S.onb.step=1; render(); window.scrollTo(0,0); return;
+    case "introBack": S.onb.intro=Math.max(0,S.onb.intro-1); render(); return;
+    case "introSkip": S.onb.step=1; render(); return;
     case "onbPreset": S.onb.preset=a; render(); return;
     case "onbNext": { const o=S.onb, p=PRESETS[o.preset]; o.selected=p.pre.slice(); o.step=2; render(); window.scrollTo(0,0); return; }
     case "onbBack": S.onb.step=1; render(); return;

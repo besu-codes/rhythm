@@ -2,7 +2,7 @@
    Caches the app shell and Google Fonts so the app (and Fraunces) work offline.
    Bump CACHE whenever index.html changes so installed phones pick up the new version. */
 
-const CACHE = "rhythm-v2-3";
+const CACHE = "rhythm-v2-9";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png"];
 
 self.addEventListener("install", (e) => {
