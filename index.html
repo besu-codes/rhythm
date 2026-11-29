@@ -66,7 +66,7 @@ h1{font:600 24px/1.15 var(--serif);color:var(--ink);letter-spacing:-.01em;margin
 .picks3{display:flex;gap:8px}
 .picks3 input{flex:1;min-width:0;text-align:center;font:600 16px var(--serif)}
 /* intro */
-.intro{min-height:calc(100vh - env(safe-area-inset-top,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px));display:flex;flex-direction:column;padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+.intro{min-height:calc(100vh - env(safe-area-inset-top,0px) - var(--bn,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - var(--bn,0px));display:flex;flex-direction:column;padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
 .itop{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 .ihero{display:flex;justify-content:flex-start;margin:auto 0 24px}
 .ibars{width:72px;height:72px;border-radius:17px;background:var(--acc);display:flex;align-items:flex-end;justify-content:center;gap:5px;padding-bottom:15px}
@@ -92,6 +92,44 @@ h1{font:600 24px/1.15 var(--serif);color:var(--ink);letter-spacing:-.01em;margin
 .ifine{font:400 12px/1.45 var(--ui);color:var(--faint);margin-top:12px}
 .ifoot{margin-top:auto;padding-top:26px}
 .ipg{display:flex;justify-content:center;gap:6px;margin-bottom:14px}.ipg i{width:6px;height:6px;border-radius:50%;background:#d3d7ca;display:block}.ipg i.on{background:var(--acc);width:18px;border-radius:3px}
+@media (max-height:760px){
+  .itop{margin-bottom:12px}.ih{font-size:22px;margin:2px 0 10px}.ih1{font-size:25px;margin-bottom:12px}
+  .ip{font-size:14.5px;line-height:1.5;margin-bottom:9px}.irow2{padding:8px 0}.irow2 b{font-size:15px;margin-bottom:2px}.irow2 div>span{font-size:13.5px;line-height:1.45}
+  .idots{margin-top:7px}.idots i{width:15px;height:15px}.idl{width:95px}.ichips{margin-top:7px}
+  .ibox{padding:11px 12px;font-size:13.5px}.ifine{margin-top:8px}.ifoot{padding-top:12px}.ifoot .btn{padding:13px}.ipg{margin-bottom:10px}
+  .ihero{margin-bottom:18px}
+}
+/* install */
+.install .ih{margin-top:4px}
+.hbrand{display:inline-flex;align-items:center;gap:9px;font:650 18px var(--serif);color:var(--deep)}
+.hbi{width:32px;height:32px;border-radius:8px;background:var(--acc);display:flex;align-items:flex-end;justify-content:center;gap:2.5px;padding-bottom:7px}
+.hbi i{width:3.4px;border-radius:2px;display:block;transform-origin:50% 100%;animation:barUp .9s cubic-bezier(.3,1.5,.5,1) both}
+.hbi i:nth-child(2){animation-delay:.08s}.hbi i:nth-child(3){animation-delay:.16s}.hbi i:nth-child(4){animation-delay:.24s}.hbi i:nth-child(5){animation-delay:.32s}
+@media (prefers-reduced-motion:reduce){.hbi i{animation:none}}
+.isteps{margin:6px 0 16px;position:relative}
+.isteps::before{content:"";position:absolute;left:12.5px;top:24px;bottom:30px;width:1.5px;background:var(--acc-br)}
+.install .inum{background:var(--acc);color:#fff;position:relative;z-index:1;box-shadow:0 0 0 4px var(--paper)}
+.ist{border-bottom:none !important;padding:10px 0 !important}
+.iico{flex:0 0 26px;height:26px;border-radius:7px;background:var(--acc);display:flex;align-items:flex-end;justify-content:center;gap:2px;padding-bottom:5px;position:relative;z-index:1;box-shadow:0 0 0 4px var(--paper)}
+.iico i{width:2.6px;border-radius:2px;display:block}
+.hscreen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 14px;background:linear-gradient(160deg,#dfe6dc,#cfd9d3);border-radius:20px;padding:14px 18px 10px;margin:2px 0 16px}
+.htile{display:flex;flex-direction:column;align-items:center;gap:5px}
+.htile span{width:100%;max-width:50px;aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.55);display:block}
+.htile em{font:500 10px var(--ui);font-style:normal;color:#4a5247;height:12px}
+.htile.on .hicon{background:var(--acc);display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-bottom:9px;box-shadow:0 6px 14px -6px rgba(60,66,35,.6)}
+.htile.on .hicon i{width:5px;border-radius:3px;display:block;transform-origin:50% 100%;animation:barUp .9s cubic-bezier(.3,1.5,.5,1) both}
+.htile.on .hicon i:nth-child(2){animation-delay:.08s}.htile.on .hicon i:nth-child(3){animation-delay:.16s}.htile.on .hicon i:nth-child(4){animation-delay:.24s}.htile.on .hicon i:nth-child(5){animation-delay:.32s}
+@media (prefers-reduced-motion:reduce){.htile.on .hicon i{animation:none}}
+.inote{background:#e9ebdc;border-radius:16px;padding:14px 15px;font:400 13.5px/1.5 var(--ui);color:#4a5034}
+.inote b{display:block;font:600 15px var(--serif);color:#3b4126;margin-bottom:3px}
+.ist{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}.ist:last-child{border-bottom:none}
+.ist b{display:block;font:600 15.5px/1.35 var(--serif);color:var(--ink)}
+.ist b em,.iwarn em,.ist span em{font-style:normal;font-weight:600;color:var(--acc-d)}
+.ist div>span{display:block;font:400 13.5px/1.45 var(--ui);color:var(--ink2);margin-top:3px}
+.gly{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 5px;border-radius:7px;background:#fff;border:1px solid var(--line);font:700 12px var(--ui);color:var(--ink);vertical-align:1px;letter-spacing:.5px}
+.iwarn{background:#fff7e0;border:1px solid #eadfb8;border-radius:14px;padding:12px 14px;font:400 13.5px/1.5 var(--ui);color:#5c5130;margin:4px 0 8px}
+.iwarn b{color:#3f381f}
+.ianyway{display:block;margin:4px auto 0;font:500 13px var(--ui);color:var(--faint);text-decoration:underline;text-underline-offset:3px}
 /* log */
 .datenav{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}
 .datenav b{font:600 22px var(--serif);color:var(--ink)}
@@ -187,6 +225,9 @@ textarea.note{width:100%;min-height:74px;border:1.3px solid var(--line);border-r
 .sm{font:500 12px var(--ui);color:var(--faint);margin:3px 0 10px}
 .chev{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:19px;color:var(--faint)}
 .pins{display:flex;flex-wrap:wrap;gap:6px 12px}
+.pins2{margin-top:7px}
+.stake{font:600 14px/1.45 var(--serif);color:#5a6040;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);padding-right:16px}
+.scard.active .stake{border-top-color:#d9dcc8}
 .pin{display:flex;align-items:center;gap:6px;font:500 12.5px var(--ui);color:var(--ink2)}
 .pin .dot{width:9px;height:9px;border-radius:50%}
 .pin em{font-style:normal;color:var(--faint);font-size:11.5px}
@@ -211,7 +252,7 @@ textarea.note{width:100%;min-height:74px;border:1.3px solid var(--line);border-r
 .amini{flex:0 0 32px;height:32px;border-radius:8px;background:var(--acc);display:flex;align-items:flex-end;justify-content:center;gap:2.5px;padding-bottom:7px}
 .amini i{width:3.5px;border-radius:2px;display:block}
 .about h2{font:600 20px var(--serif);color:var(--ink);margin-bottom:6px}
-.acc{border-top:1px solid var(--line);margin-top:8px}
+.faqacc{border-top:1px solid var(--line);margin-top:8px}
 .ai{border-bottom:1px solid var(--line)}
 .aq{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 0}
 .aq b{font:600 15.5px/1.3 var(--serif);color:var(--ink)}
@@ -351,9 +392,9 @@ const S = { screen:null, date:todayKey(), calMonth:null, page:0, seasonId:null, 
 /* ================= rendering helpers ================= */
 const $ = id => document.getElementById(id);
 const mramp = () => '<span class="mramp">'+[5,4,3,2,1].map(v=>'<i style="background:'+RAMP[v]+'"></i>').join("")+'</span>';
-function pinsHTML(s){
+function pinsHTML(s,split){
   const st=s.start;
-  let h='<div class="pins"><span class="pin">'+mramp()+" "+esc(s.name)+'</span>';
+  let h='<div class="pins"><span class="pin">'+mramp()+" "+(split?esc(labelOf(s,5))+' → '+esc(labelOf(s,1)):esc(s.name))+'</span>'+(split?'</div><div class="pins pins2">':'');
   s.inputs.forEach(i=>{ i._seasonStart=st; const t=spanText(i);
     h+='<span class="pin"><span class="dot" style="background:'+i.color+'"></span>'+esc(i.name)+(i.unit?" ("+esc(i.unit)+")":"")+(t?' <em>· '+t+'</em>':"")+'</span>'; });
   return h+'</div>';
@@ -435,10 +476,10 @@ function renderIntro(){
       '<div class="ibox"><b>Yours, on this phone.</b> There\'s no account and no ads, and nothing gets sent to a cloud. Whenever you want a copy, you can back it up to your own files.</div>'+
       '<div class="ifine">Rhythm is a personal log, not medical advice. For symptoms that are severe or don\'t go away, talk to a doctor.</div>'
   ];
-  return '<div class="wrap notabs intro"><div class="itop"><span class="brand">Rhythm</span>'+(i<2?'<button class="link" data-act="introSkip">Skip</button>':'')+'</div>'+
+  return '<div class="wrap notabs intro"><div class="itop">'+(i>0?'<button class="back" style="margin:0" data-act="introBack">‹ Back</button>':'<span class="brand">Rhythm</span>')+(i<2?'<button class="link" data-act="introSkip">Skip</button>':'')+'</div>'+
     pages[i]+'<div class="ifoot"><div class="ipg">'+[0,1,2].map(k=>'<i class="'+(k===i?"on":"")+'"></i>').join("")+'</div>'+
     '<button class="btn" data-act="introNext">'+(i<2?"Next":"Get started")+'</button>'+
-    (i===0?'<div class="hint" style="margin-top:14px">Have a backup? <button class="link" data-act="restore">Restore it</button></div>':(i>0?'<button class="ghost mt" data-act="introBack">Back</button>':''))+'</div></div>';
+    (i===0?'<div class="hint" style="margin-top:14px">Have a backup? <button class="link" data-act="restore">Restore it</button></div>':'')+'</div></div>';
 }
 function finishOnboarding(){
   const o=S.onb, p=PRESETS[o.preset], t=todayKey();
@@ -612,7 +653,7 @@ function notesOfWeek(s,ws){
 function renderSeasons(){
   const cur=activeSeason(), past=DB.seasons.filter(s=>s.end).reverse();
   const card=(s,act)=>'<button class="scard '+(act?"active":"")+'" '+(act?'data-act="tab" data-a="weeks"':'data-act="openSeason" data-a="'+s.id+'"')+'>'+(act?"":'<span class="chev">›</span>')+
-    '<div class="sn">'+esc(s.name)+(act?' <span class="now">Now</span>':'')+'</div><div class="sm">'+fmtShort(s.start)+' – '+(s.end?fmtShort(s.end):"now")+' · '+seasonNights(s)+' nights</div>'+pinsHTML(s)+'</button>';
+    '<div class="sn">'+esc(s.name)+(act?' <span class="now">Now</span>':'')+'</div><div class="sm">'+fmtShort(s.start)+' – '+(s.end?fmtShort(s.end):"now")+' · '+seasonNights(s)+' nights</div>'+pinsHTML(s,true)+(s.note&&s.note.trim()?'<div class="stake">“'+esc(s.note.trim())+'”</div>':'')+'</button>';
   return '<div class="wrap notabs"><button class="back" data-act="tab" data-a="weeks">‹ Weeks</button><h1>Seasons</h1>'+
     '<div class="sub">One focus at a time. Everything you\'ve tracked, kept.</div>'+
     (cur?card(cur,true):"")+(past.length?'<div class="lab">Past seasons</div>'+past.map(s=>card(s,false)).join(""):"")+
@@ -670,7 +711,7 @@ function renderAbout(){
     '<p class="lead">Your memory keeps the highlights: the worst breakout, the best night\'s sleep. Rhythm keeps the rest. You pick one thing you\'re paying attention to, line it up against a few things from your day, and spend a few taps on it each night. Over time you get a record of what actually happened, not just what stood out.</p>'+
     '<p class="lead">Rhythm doesn\'t tell you what any of it means. It shows you your weeks side by side, and you decide what to make of them.</p>'+
     '<div class="anote">'+mini+'<p>Rhythm started as a tracker I built for myself after months of guessing. It\'s still the one I open every night.</p></div>'+
-    '<h2>Questions</h2><div class="acc">'+qa.map((x,k)=>'<div class="ai'+(k===open?" open":"")+'"><button class="aq" data-act="faq" data-a="'+k+'"><b>'+esc(x[0])+'</b><span>'+(k===open?"−":"+")+'</span></button>'+(k===open?'<p>'+esc(x[1])+'</p>':'')+'</div>').join("")+'</div>'+
+    '<h2>Questions</h2><div class="faqacc">'+qa.map((x,k)=>'<div class="ai'+(k===open?" open":"")+'"><button class="aq" data-act="faq" data-a="'+k+'"><b>'+esc(x[0])+'</b><span>'+(k===open?"−":"+")+'</span></button>'+(k===open?'<p>'+esc(x[1])+'</p>':'')+'</div>').join("")+'</div>'+
     '<div class="ver">Rhythm · test build v2</div></div>';
 }
 function renderInputsEdit(){
@@ -814,7 +855,7 @@ function recapImage(){
 /* ================= main render ================= */
 function render(){
   const v=$("view");
-  if(!activeSeason() && S.screen!=="onb" && S.screen!=="season" && S.screen!=="seasons"){ startOnboarding(false); }
+  if(!activeSeason() && S.screen!=="onb" && S.screen!=="season" && S.screen!=="seasons" && S.screen!=="install"){ startOnboarding(false); }
   let h="", tabs=null;
   switch(S.screen){
     case "onb": h=renderOnb(); break;
@@ -828,6 +869,7 @@ function render(){
     case "cutover": h=renderCutover(); break;
     case "settings": h=renderSettings(); break;
     case "about": h=renderAbout(); break;
+    case "install": h=renderInstall(); break;
     default: S.screen="log"; return render();
   }
   v.innerHTML=h; setTabs(tabs); if(S.screen==="log") fitQ();
@@ -894,6 +936,7 @@ document.addEventListener("click", ev=>{
     case "restore": closeSheet(); $("restoreFile").click(); return;
     case "restoreGo": DB=pendingRestore; if(!DB.meta) DB.meta=blankDB().meta; save(); pendingRestore=null; closeSheet(); S.page=0; go(activeSeason()?"log":"onb"); return;
     case "csv": doCSV(); return;
+    case "browserOk": try{ sessionStorage.setItem("rhythm.browserOk","1"); }catch(e){} showBanner(); S.screen = activeSeason() ? "log" : "onb"; if(!activeSeason()) startOnboarding(false); render(); window.scrollTo(0,0); return;
     case "faq": { const k=+a, cur=S.faqOpen==null?0:S.faqOpen; S.faqOpen = cur===k ? -1 : k; render(); return; }
     case "sample": confirmSheet("Fill with sample data?","Replaces everything on this phone with two sample seasons, for testing.","Fill it","sampleGo"); return;
     case "sampleGo": DB=sampleDB(); save(); closeSheet(); S.page=0; S.date=todayKey(); go("weeks"); return;
@@ -954,17 +997,58 @@ function sampleDB(){
   return db;
 }
 
+/* ================= install guide (phone browser) ================= */
+const UA=navigator.userAgent;
+const ENV={ ios:/iPhone|iPad|iPod/i.test(UA), android:/Android/i.test(UA), inapp:/Instagram|FBAN|FBAV|TikTok|Line\//i.test(UA), otherIOS:/CriOS|FxiOS|EdgiOS/i.test(UA) };
+function showBanner(){
+  const bn=$("banner"), where = ENV.ios ? "Safari" : "your browser";
+  bn.innerHTML="<span><b>You're in "+where+", not the app.</b> "+(ENV.ios?"To install: ••• → Share → Add to Home Screen.":"To install: ⋮ → Add to Home screen.")+"</span><button data-act='bannerOff'>✕</button>";
+  bn.classList.add("show");
+  const setBn=()=>document.documentElement.style.setProperty("--bn", (bn.classList.contains("show")?bn.offsetHeight:0)+"px");
+  setBn(); window.addEventListener("resize",setBn);
+  bn.onclick=e=>{ if(e.target.closest("[data-act='bannerOff']")){ bn.classList.remove("show"); setBn(); } };
+}
+const GLY={
+  more:'<span class="gly">•••</span>',
+  kebab:'<span class="gly">⋮</span>',
+  share:'<span class="gly"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></span>'
+};
+function renderInstall(){
+  const ico='<span class="iico">'+[[7,"#fbfcf8"],[10,"#e6e7d4"],[6,"#c5c89f"],[11,"#a7ab79"],[8,"#8c9160"]].map(x=>'<i style="height:'+x[0]+'px;background:'+x[1]+'"></i>').join("")+'</span>';
+  const step=(n,h,b,last)=>'<div class="ist'+(last?' last':'')+'">'+(last?ico:'<span class="inum">'+n+'</span>')+'<div><b>'+h+'</b>'+(b?'<span>'+b+'</span>':'')+'</div></div>';
+  let steps="", pre="";
+  if(ENV.inapp){
+    pre='<div class="iwarn"><b>First, open this page in '+(ENV.ios?"Safari":"Chrome")+'.</b> Apps like Instagram open links in their own browser, which can\'t add Rhythm to your home screen. Tap '+GLY.more+' in the top corner, then <b>Open in external browser</b>'+(ENV.ios?' (or Open in Safari)':'')+'.</div>';
+  } else if(ENV.ios && ENV.otherIOS){
+    pre='<div class="iwarn"><b>Open this page in Safari.</b> Copy the link, paste it into Safari, and follow the steps below there.</div>';
+  }
+  if(ENV.android){
+    steps=step(1,'Tap '+GLY.kebab+' in the top corner of Chrome')+
+      step(2,'Tap <em>Add to Home screen</em>','Some phones call it <em>Install app</em>.')+
+      step(3,'Tap <em>Install</em>, then open Rhythm from your home screen','',true);
+  } else {
+    steps=step(1,'Tap '+GLY.more+' next to the address bar','On older iPhones, tap the Share icon '+GLY.share+' at the bottom instead.')+
+      step(2,'Tap <em>Share</em>, then <em>Add to Home Screen</em>','You may need to scroll down a little to find it.')+
+      step(3,'Keep <em>Open as Web App</em> on, then tap <em>Add</em>')+
+      step(4,'Open Rhythm from your home screen','From now on, that\'s the only Rhythm you need.',true);
+  }
+  const hb='<span class="hbrand"><span class="hbi">'+[[9,"#fbfcf8"],[12,"#e6e7d4"],[7,"#c5c89f"],[13,"#a7ab79"],[10,"#8c9160"]].map(x=>'<i style="height:'+x[0]+'px;background:'+x[1]+'"></i>').join("")+'</span>Rhythm</span>';
+  return '<div class="wrap notabs install"><div class="itop">'+hb+'</div>'+
+    '<div class="step">Install</div><h1 class="ih">Put Rhythm on your home screen.</h1>'+
+    '<p class="ip">Rhythm works like an app, but you add it from your browser. It takes about ten seconds.</p>'+pre+
+    '<div class="isteps">'+steps+'</div>'+
+    '<div class="inote"><b>Why not just use it here?</b> The browser keeps its own separate copy of Rhythm, and your home-screen app can\'t see it. Log from the home screen so all your nights stay in one place.</div>'+
+    '<div class="ifoot"><button class="link ianyway" data-act="browserOk">Continue in the browser anyway</button></div></div>';
+}
+
 /* ================= boot ================= */
 (function boot(){
   const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
   const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  if(mobile && !standalone){
-    const bn=$("banner"); bn.innerHTML="<span><b>You're in Safari, not the app.</b> Your data lives in the home-screen version. To install: Share → Add to Home Screen.</span><button data-act='bannerOff'>✕</button>";
-    bn.classList.add("show");
-    bn.addEventListener("click",e=>{ if(e.target.closest("[data-act='bannerOff']")) bn.classList.remove("show"); });
-  }
   S.screen = activeSeason() ? "log" : "onb";
   if(!activeSeason()) startOnboarding(false);
+  let ok=false; try{ ok=sessionStorage.getItem("rhythm.browserOk")==="1"; }catch(e){}
+  if(mobile && !standalone){ if(ok) showBanner(); else S.screen="install"; }
   render();
   setTimeout(maybeWeekReady, 400);
   if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
