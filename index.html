@@ -198,12 +198,26 @@ textarea.note{width:100%;min-height:74px;border:1.3px solid var(--line);border-r
 .set button,.set label{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px;border-bottom:1px solid var(--line);font:500 14.5px var(--ui);color:var(--ink);text-align:left;cursor:pointer}
 .set>*:last-child{border-bottom:none}
 .set span{color:var(--faint);font-size:13.5px}
-.about p{font:400 14.5px/1.55 var(--ui);color:var(--ink2);margin-bottom:12px}
-.about .story{font:italic 400 14.5px/1.55 var(--ui);color:var(--ink);border-left:2px solid var(--acc-br);padding-left:12px;margin-top:4px}
-.faq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 16px}
-.faq>div{padding:14px 0;border-bottom:1px solid var(--line)}.faq>div:last-child{border-bottom:none}
-.faq b{display:block;font:600 15.5px/1.3 var(--serif);color:var(--ink);margin-bottom:5px}
-.faq p{margin:0;font-size:14px}
+.about .lead{font:400 15.5px/1.6 var(--ui);color:#4a4f44;margin-bottom:14px}
+.gfx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;margin-bottom:20px}
+.gl{font:600 10px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.drow{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.drow i{aspect-ratio:1;border-radius:50%;display:block}
+.drow i.e{border:1.3px dashed #d3d7ca}
+.gcap{display:flex;justify-content:space-between;font:500 11px var(--ui);color:var(--faint);margin-top:10px;padding-top:9px;border-top:1px solid #eceee6}
+.anote{display:flex;gap:12px;align-items:flex-start;background:#e9ebdc;border-radius:16px;padding:15px 16px;margin:6px 0 30px}
+.anote p{font:600 15px/1.45 var(--serif);color:#3b4126;margin:0}
+.amini{flex:0 0 32px;height:32px;border-radius:8px;background:var(--acc);display:flex;align-items:flex-end;justify-content:center;gap:2.5px;padding-bottom:7px}
+.amini i{width:3.5px;border-radius:2px;display:block}
+.about h2{font:600 20px var(--serif);color:var(--ink);margin-bottom:6px}
+.acc{border-top:1px solid var(--line);margin-top:8px}
+.ai{border-bottom:1px solid var(--line)}
+.aq{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 0}
+.aq b{font:600 15.5px/1.3 var(--serif);color:var(--ink)}
+.aq span{flex:0 0 26px;height:26px;border-radius:50%;background:var(--acc-bg);color:var(--acc-d);display:flex;align-items:center;justify-content:center;font:500 17px var(--ui)}
+.ai.open .aq span{background:var(--acc);color:#fff}
+.ai p{font:400 14.5px/1.55 var(--ui);color:#5c6156;margin:-4px 0 0;padding-bottom:16px}
+.ver{font:500 12px var(--ui);color:var(--faint);text-align:center;margin-top:26px}
 /* tabs */
 #tabs{position:fixed;left:0;right:0;bottom:0;background:#fbfcf8;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:5;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #tabs button{flex:0 1 130px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px var(--ui);color:var(--faint);padding:4px 0}
@@ -257,7 +271,7 @@ const LIB = {
   coffee:{name:"Coffee",type:"num",unit:"cups",picks:[1,2,3]},
   steps:{name:"Steps",type:"num",unit:"count",picks:[5000,8000,10000]},
   miles:{name:"Miles",type:"num",unit:"mi",picks:[3,5,10]},
-  minutes:{name:"Minutes",type:"num",unit:"min",picks:[15,30,60]}
+  minutes:{name:"Session length",type:"num",unit:"min",picks:[15,30,60]}
 };
 const PRESETS = {
   breakouts:{name:"Breakouts",track:"look",q:"How's your skin today?",labels:["Clear","Mostly clear","A few","Breaking out","Rough"],
@@ -645,11 +659,18 @@ function renderAbout(){
     ["Can I get my data out?","Anytime. Settings → Download CSV gives you every night as a spreadsheet."],
     ["Will Rhythm tell me what's causing things?","No, and that's on purpose. Rhythm doesn't analyze your data or point to causes. It lays your nights out side by side, each rating lined up with that day, so you can see your weeks for yourself and decide what to make of them. It's a personal log, not medical advice. For symptoms that are severe or don't go away, talk to a doctor."]
   ];
-  return '<div class="wrap notabs about"><button class="back" data-act="go" data-a="settings">‹ Settings</button><h1>About Rhythm</h1><div style="height:10px"></div>'+
-    '<p>Your memory keeps the highlights: the worst breakout, the best night\'s sleep. Rhythm keeps the rest. You pick one thing you\'re paying attention to, line it up against a few things from your day, and spend a few taps on it each night. Over time you get a record of what actually happened, not just what stood out.</p>'+
-    '<p>Rhythm doesn\'t tell you what any of it means. It shows you your weeks side by side, and you decide what to make of them.</p>'+
-    '<p class="story">Rhythm started as a tracker I built for myself after months of guessing. It\'s still the one I open every night.</p>'+
-    '<div class="lab">Questions</div><div class="faq">'+qa.map(x=>'<div><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>').join("")+'</div></div>';
+  const keeps=[4,5,3,4,2,4,5,5,3,4,1,3,4,5], rem={6:5,10:1};
+  const gfx='<div class="gfx"><div class="gl">What you remember</div><div class="drow">'+keeps.map((v,k)=>rem[k]?'<i style="background:'+RAMP[rem[k]]+'"></i>':'<i class="e"></i>').join("")+'</div>'+
+    '<div class="gl" style="margin-top:14px">What Rhythm keeps</div><div class="drow">'+keeps.map(v=>'<i style="background:'+RAMP[v]+'"></i>').join("")+'</div>'+
+    '<div class="gcap"><span>Two weeks of skin</span><span>Clear → Rough</span></div></div>';
+  const mini='<span class="amini">'+[[9,"#fbfcf8"],[12,"#e6e7d4"],[7,"#c5c89f"],[13,"#a7ab79"],[10,"#8c9160"]].map(b=>'<i style="height:'+b[0]+'px;background:'+b[1]+'"></i>').join("")+'</span>';
+  const open = S.faqOpen==null ? 0 : S.faqOpen;
+  return '<div class="wrap notabs about"><button class="back" data-act="go" data-a="settings">‹ Settings</button><h1>About Rhythm</h1><div style="height:8px"></div>'+gfx+
+    '<p class="lead">Your memory keeps the highlights: the worst breakout, the best night\'s sleep. Rhythm keeps the rest. You pick one thing you\'re paying attention to, line it up against a few things from your day, and spend a few taps on it each night. Over time you get a record of what actually happened, not just what stood out.</p>'+
+    '<p class="lead">Rhythm doesn\'t tell you what any of it means. It shows you your weeks side by side, and you decide what to make of them.</p>'+
+    '<div class="anote">'+mini+'<p>Rhythm started as a tracker I built for myself after months of guessing. It\'s still the one I open every night.</p></div>'+
+    '<h2>Questions</h2><div class="acc">'+qa.map((x,k)=>'<div class="ai'+(k===open?" open":"")+'"><button class="aq" data-act="faq" data-a="'+k+'"><b>'+esc(x[0])+'</b><span>'+(k===open?"−":"+")+'</span></button>'+(k===open?'<p>'+esc(x[1])+'</p>':'')+'</div>').join("")+'</div>'+
+    '<div class="ver">Rhythm · test build v2</div></div>';
 }
 function renderInputsEdit(){
   // reuse step-2 UI against a temporary onboarding-like state
@@ -872,6 +893,7 @@ document.addEventListener("click", ev=>{
     case "restore": closeSheet(); $("restoreFile").click(); return;
     case "restoreGo": DB=pendingRestore; if(!DB.meta) DB.meta=blankDB().meta; save(); pendingRestore=null; closeSheet(); S.page=0; go(activeSeason()?"log":"onb"); return;
     case "csv": doCSV(); return;
+    case "faq": { const k=+a, cur=S.faqOpen==null?0:S.faqOpen; S.faqOpen = cur===k ? -1 : k; render(); return; }
     case "sample": confirmSheet("Fill with sample data?","Replaces everything on this phone with two sample seasons, for testing.","Fill it","sampleGo"); return;
     case "sampleGo": DB=sampleDB(); save(); closeSheet(); S.page=0; S.date=todayKey(); go("weeks"); return;
     case "wipe": confirmSheet("Erase everything?","This deletes every season and night on this phone. Back up first if you want a copy.","Erase","wipeGo"); return;
